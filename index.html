@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nexo — Visão geral</title>
+  <meta name="description" content="nexo: plataforma de gestão financeira pessoal. Tela de visão geral com saldo, fluxo de caixa, despesas por categoria, orçamentos e metas.">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+  <!-- Fonte Inter (se estiver sem internet, o navegador usa a fonte do sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (compilado de src/input.css) e estilos próprios -->
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="bg-canvas font-sans text-ink antialiased">
+
+  <!-- Sprite de ícones (SVG reutilizado com <use>) -->
+  <svg class="absolute h-0 w-0 overflow-hidden" aria-hidden="true" focusable="false">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9M9 20v-6h6v6"/></symbol>
+    <symbol id="i-transactions" viewBox="0 0 24 24"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 6.5h15a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12"/><path d="M16 12h5v4h-5a2 2 0 0 1 0-4Z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="m14 10 6-6M16 4h4v4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m7 11 5-5 5 5M12 18V6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="m7 13 5 5 5-5M12 6v12"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19L12 4Z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+    <symbol id="i-debt" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
+  </svg>
+
+  <!-- ================= MENU LATERAL (desktop) ================= -->
+  <aside class="fixed inset-y-0 left-0 z-20 hidden w-[248px] flex-col bg-navy px-6 pb-6 pt-8 text-white lg:flex">
+    <a href="#visao-geral" class="flex h-10 items-center gap-3 text-[25px] font-extrabold tracking-tighter" aria-label="nexo, ir para o início">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      nexo
+    </a>
+
+    <nav class="mt-12" aria-label="Menu principal">
+      <p class="mx-3 mb-3 text-[10px] font-bold tracking-[0.12em] text-[#7e8baa]">MENU PRINCIPAL</p>
+      <a href="#visao-geral" aria-current="page" class="nav-active mb-1 flex h-12 items-center gap-3 rounded-[10px] px-3.5 text-sm font-medium text-white">
+        <svg class="icon size-5"><use href="#i-home"/></svg>Visão geral
+      </a>
+      <a href="#transacoes" class="mb-1 flex h-12 items-center gap-3 rounded-[10px] px-3.5 text-sm font-medium text-[#aeb8ce] transition hover:bg-white/5 hover:text-white">
+        <svg class="icon size-5"><use href="#i-transactions"/></svg>Transações
+      </a>
+      <a href="#orcamentos" class="mb-1 flex h-12 items-center gap-3 rounded-[10px] px-3.5 text-sm font-medium text-[#aeb8ce] transition hover:bg-white/5 hover:text-white">
+        <svg class="icon size-5"><use href="#i-wallet"/></svg>Orçamentos
+      </a>
+      <a href="#metas" class="mb-1 flex h-12 items-center gap-3 rounded-[10px] px-3.5 text-sm font-medium text-[#aeb8ce] transition hover:bg-white/5 hover:text-white">
+        <svg class="icon size-5"><use href="#i-target"/></svg>Metas
+      </a>
+
+      <p class="mx-3 mb-3 mt-8 text-[10px] font-bold tracking-[0.12em] text-[#7e8baa]">ANÁLISES</p>
+      <a href="#patrimonio" class="mb-1 flex h-12 items-center gap-3 rounded-[10px] px-3.5 text-sm font-medium text-[#aeb8ce] transition hover:bg-white/5 hover:text-white">
+        <svg class="icon size-5"><use href="#i-chart"/></svg>Relatórios
+      </a>
+    </nav>
+
+    <div class="mt-auto rounded-2xl border border-white/10 bg-gradient-to-br from-navy-2 to-[#192f5c] p-[18px]">
+      <div class="mb-3.5 grid size-[34px] place-items-center rounded-[9px] bg-[#7991ff]/15 text-[#9aabff]">
+        <svg class="icon size-[18px]"><use href="#i-chart"/></svg>
+      </div>
+      <strong class="block text-[13px]">Seu mês em detalhes</strong>
+      <p class="mb-3 mt-1.5 text-[11px] leading-relaxed text-[#9daac4]">Confira tendências e oportunidades para economizar.</p>
+      <a href="#patrimonio" class="flex items-center gap-1 text-[11px] font-bold text-[#96aaff]">Ver relatório <svg class="icon size-[15px]"><use href="#i-chevron"/></svg></a>
+    </div>
+
+    <div class="mt-5 grid grid-cols-[36px_1fr] items-center gap-2.5 border-t border-white/10 pt-5">
+      <div class="grid size-9 place-items-center rounded-full bg-[#aebcf8] text-[11px] font-extrabold text-[#17274d]" aria-hidden="true">MC</div>
+      <div>
+        <strong class="block text-[11px]">Marina Costa</strong>
+        <span class="mt-0.5 block text-[11px] text-[#9daac4]">Conta pessoal</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= BARRA SUPERIOR (mobile e tablet) ================= -->
+  <div class="sticky top-0 z-30 flex h-16 items-center justify-between bg-navy px-4 text-white lg:hidden">
+    <a href="#visao-geral" class="flex items-center gap-2.5 text-[22px] font-extrabold tracking-tighter" aria-label="nexo, ir para o início">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      nexo
+    </a>
+    <div class="flex items-center gap-3">
+      <button type="button" class="relative grid size-10 place-items-center rounded-full bg-white/10" aria-label="Notificações">
+        <svg class="icon size-5"><use href="#i-bell"/></svg>
+        <span class="absolute right-2.5 top-2.5 size-2 rounded-full bg-expense ring-2 ring-navy"></span>
+      </button>
+      <div class="grid size-10 place-items-center rounded-full bg-[#aebcf8] text-[11px] font-extrabold text-[#17274d]" aria-label="Marina Costa">MC</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTEÚDO ================= -->
+  <div class="lg:pl-[248px]">
+    <main id="visao-geral" class="mx-auto max-w-[1180px] scroll-mt-20 px-4 pb-28 pt-6 sm:px-6 lg:px-10 lg:pb-12 lg:pt-8">
+
+      <!-- Cabeçalho da página -->
+      <header class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h1 class="text-2xl font-extrabold tracking-tight text-navy lg:text-[28px]">Visão geral</h1>
+          <p class="mt-1 text-sm text-muted">Acompanhe sua vida financeira em um só lugar.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <label class="relative block flex-1 md:w-64 md:flex-none">
+            <span class="sr-only">Buscar</span>
+            <svg class="icon pointer-events-none absolute left-3.5 top-1/2 size-[18px] -translate-y-1/2 text-muted"><use href="#i-search"/></svg>
+            <input type="search" placeholder="Buscar..." class="h-11 w-full rounded-xl border border-line bg-white pl-10 pr-4 text-sm placeholder:text-muted">
+          </label>
+          <button type="button" class="relative hidden size-11 place-items-center rounded-xl border border-line bg-white text-ink lg:grid" aria-label="Notificações">
+            <svg class="icon size-5"><use href="#i-bell"/></svg>
+            <span class="absolute right-3 top-3 size-2 rounded-full bg-expense ring-2 ring-white"></span>
+          </button>
+          <a href="#transacoes" class="hidden h-11 items-center gap-2 rounded-xl bg-brand px-5 text-sm font-bold text-white shadow-[0_8px_18px_-8px_rgba(49,87,213,0.8)] transition hover:bg-[#2646b8] sm:inline-flex">
+            <svg class="icon size-[18px]"><use href="#i-plus"/></svg>Nova transação
+          </a>
+        </div>
+      </header>
+
+      <!-- Alerta de orçamento (UC07) -->
+      <section role="alert" class="mt-6 flex items-start gap-3 rounded-2xl border border-expense/25 bg-expense-soft p-4">
+        <div class="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-expense">
+          <svg class="icon size-5"><use href="#i-alert"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <strong class="block text-sm text-[#a42b3a]">Orçamento de Alimentação estourado</strong>
+          <p class="mt-0.5 text-[13px] leading-relaxed text-[#7c3a43]">Você gastou R$ 1.840,00 de um teto de R$ 1.800,00 neste mês (102%).</p>
+        </div>
+        <a href="#orcamentos" class="hidden shrink-0 self-center text-[13px] font-bold text-[#a42b3a] hover:underline sm:block">Ver orçamento</a>
+      </section>
+
+      <!-- Indicadores principais -->
+      <section class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-5" aria-label="Indicadores do mês">
+        <article class="card rounded-2xl border border-line bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between text-sm font-medium text-muted">
+            Saldo disponível
+            <span class="grid size-10 place-items-center rounded-xl bg-brand-soft text-brand"><svg class="icon size-[19px]"><use href="#i-wallet"/></svg></span>
+          </div>
+          <strong class="mt-3 block text-[26px] font-extrabold tracking-tight text-navy">R$ 18.742,60</strong>
+          <p class="mt-2 text-xs text-muted"><span class="inline-flex items-center gap-0.5 rounded-full bg-income-soft px-2 py-0.5 font-bold text-income"><svg class="icon size-3"><use href="#i-arrow-up"/></svg>8,4%</span> em relação a maio</p>
+        </article>
+
+        <article class="card rounded-2xl border border-line bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between text-sm font-medium text-muted">
+            Receitas no mês
+            <span class="grid size-10 place-items-center rounded-xl bg-income-soft text-income"><svg class="icon size-[19px]"><use href="#i-arrow-up"/></svg></span>
+          </div>
+          <strong class="mt-3 block text-[26px] font-extrabold tracking-tight text-navy">R$ 15.250,00</strong>
+          <p class="mt-2 text-xs text-muted"><span class="inline-flex items-center gap-0.5 rounded-full bg-income-soft px-2 py-0.5 font-bold text-income"><svg class="icon size-3"><use href="#i-arrow-up"/></svg>12,2%</span> em relação a maio</p>
+        </article>
+
+        <article class="card rounded-2xl border border-line bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between text-sm font-medium text-muted">
+            Despesas no mês
+            <span class="grid size-10 place-items-center rounded-xl bg-expense-soft text-expense"><svg class="icon size-[19px]"><use href="#i-arrow-down"/></svg></span>
+          </div>
+          <strong class="mt-3 block text-[26px] font-extrabold tracking-tight text-navy">R$ 10.607,45</strong>
+          <p class="mt-2 text-xs text-muted"><span class="inline-flex items-center gap-0.5 rounded-full bg-expense-soft px-2 py-0.5 font-bold text-expense"><svg class="icon size-3"><use href="#i-arrow-down"/></svg>3,1%</span> em relação a maio</p>
+        </article>
+      </section>
+
+      <!-- Patrimônio: guardado, investimentos e dívidas -->
+      <section id="patrimonio" class="mt-4 grid scroll-mt-24 grid-cols-1 gap-4 sm:grid-cols-3 lg:gap-5" aria-label="Patrimônio">
+        <article class="card flex items-center gap-3 rounded-2xl border border-line bg-white p-4 shadow-sm">
+          <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><svg class="icon size-5"><use href="#i-target"/></svg></span>
+          <div class="min-w-0">
+            <p class="text-xs font-medium text-muted">Dinheiro guardado</p>
+            <strong class="block text-lg font-extrabold text-navy">R$ 6.600,00</strong>
+          </div>
+        </article>
+        <article class="card flex items-center gap-3 rounded-2xl border border-line bg-white p-4 shadow-sm">
+          <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-income-soft text-income"><svg class="icon size-5"><use href="#i-trend"/></svg></span>
+          <div class="min-w-0">
+            <p class="text-xs font-medium text-muted">Investimentos <span class="font-bold text-income">+1,2%</span></p>
+            <strong class="block text-lg font-extrabold text-navy">R$ 12.380,00</strong>
+          </div>
+        </article>
+        <article class="card flex items-center gap-3 rounded-2xl border border-line bg-white p-4 shadow-sm">
+          <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-warn-soft text-warn"><svg class="icon size-5"><use href="#i-debt"/></svg></span>
+          <div class="min-w-0">
+            <p class="text-xs font-medium text-muted">Dívidas em aberto · próx. parcela 15/07</p>
+            <strong class="block text-lg font-extrabold text-navy">R$ 3.240,00</strong>
+          </div>
+        </article>
+      </section>
+
+      <!-- Fluxo de caixa + despesas por categoria -->
+      <section class="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
+
+        <article class="card flex flex-col rounded-2xl border border-line bg-white p-5 shadow-sm sm:p-6 lg:col-span-2">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-navy">Fluxo de caixa</h2>
+              <p class="mt-0.5 text-[13px] text-muted">Receitas e despesas nos últimos 6 meses</p>
+            </div>
+            <span class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-line px-3 text-xs font-semibold text-ink">Últimos 6 meses</span>
+          </div>
+
+          <div class="mt-4 flex items-center gap-5 text-xs font-medium text-muted">
+            <span class="flex items-center gap-2"><i class="size-2.5 rounded-full bg-brand"></i>Receitas</span>
+            <span class="flex items-center gap-2"><i class="size-2.5 rounded-full bg-expense/60"></i>Despesas</span>
+          </div>
+
+          <div class="relative mt-5 min-h-60 flex-1 border-b border-line" role="img" aria-label="Gráfico de barras de receitas e despesas de janeiro a junho">
+            <div class="absolute inset-0 flex items-stretch justify-between gap-2 sm:gap-5">
+              <div class="relative h-full flex-1">
+                <div class="absolute inset-x-0 bottom-8 top-0 flex items-end justify-center gap-1 sm:gap-1.5">
+                  <i class="bar block h-[58%] w-3 rounded-t-md bg-brand sm:w-6" title="Receitas de janeiro"></i>
+                  <i class="bar block h-[46%] w-3 rounded-t-md bg-expense/60 sm:w-6" title="Despesas de janeiro"></i>
+                </div>
+                <span class="absolute inset-x-0 bottom-1 text-center text-xs font-medium text-muted">Jan</span>
+              </div>
+              <div class="relative h-full flex-1">
+                <div class="absolute inset-x-0 bottom-8 top-0 flex items-end justify-center gap-1 sm:gap-1.5">
+                  <i class="bar block h-[68%] w-3 rounded-t-md bg-brand sm:w-6" title="Receitas de fevereiro"></i>
+                  <i class="bar block h-[50%] w-3 rounded-t-md bg-expense/60 sm:w-6" title="Despesas de fevereiro"></i>
+                </div>
+                <span class="absolute inset-x-0 bottom-1 text-center text-xs font-medium text-muted">Fev</span>
+              </div>
+              <div class="relative h-full flex-1">
+                <div class="absolute inset-x-0 bottom-8 top-0 flex items-end justify-center gap-1 sm:gap-1.5">
+                  <i class="bar block h-[62%] w-3 rounded-t-md bg-brand sm:w-6" title="Receitas de março"></i>
+                  <i class="bar block h-[42%] w-3 rounded-t-md bg-expense/60 sm:w-6" title="Despesas de março"></i>
+                </div>
+                <span class="absolute inset-x-0 bottom-1 text-center text-xs font-medium text-muted">Mar</span>
+              </div>
+              <div class="relative h-full flex-1">
+                <div class="absolute inset-x-0 bottom-8 top-0 flex items-end justify-center gap-1 sm:gap-1.5">
+                  <i class="bar block h-[76%] w-3 rounded-t-md bg-brand sm:w-6" title="Receitas de abril"></i>
+                  <i class="bar block h-[53%] w-3 rounded-t-md bg-expense/60 sm:w-6" title="Despesas de abril"></i>
+                </div>
+                <span class="absolute inset-x-0 bottom-1 text-center text-xs font-medium text-muted">Abr</span>
+              </div>
+              <div class="relative h-full flex-1">
+                <div class="absolute inset-x-0 bottom-8 top-0 flex items-end justify-center gap-1 sm:gap-1.5">
+                  <i class="bar block h-[64%] w-3 rounded-t-md bg-brand sm:w-6" title="Receitas de maio"></i>
+                  <i class="bar block h-[57%] w-3 rounded-t-md bg-expense/60 sm:w-6" title="Despesas de maio"></i>
+                </div>
+                <span class="absolute inset-x-0 bottom-1 text-center text-xs font-medium text-muted">Mai</span>
+              </div>
+              <div class="relative h-full flex-1">
+                <div class="absolute inset-x-0 bottom-8 top-0 flex items-end justify-center gap-1 sm:gap-1.5">
+                  <i class="bar block h-[84%] w-3 rounded-t-md bg-brand sm:w-6" title="Receitas de junho"></i>
+                  <i class="bar block h-[59%] w-3 rounded-t-md bg-expense/60 sm:w-6" title="Despesas de junho"></i>
+                </div>
+                <span class="absolute inset-x-0 bottom-1 text-center text-xs font-semibold text-navy">Jun</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card rounded-2xl border border-line bg-white p-5 shadow-sm sm:p-6">
+          <div>
+            <h2 class="text-base font-bold text-navy">Despesas por categoria</h2>
+            <p class="mt-0.5 text-[13px] text-muted">Junho de 2026</p>
+          </div>
+
+          <div class="my-6 flex justify-center">
+            <div class="donut" role="img" aria-label="Gráfico de rosca: Moradia 39,6%, Alimentação 17,3%, Transporte 12,1%, Lazer 8,4%, Outros 22,6%">
+              <div class="donut-center">
+                <span class="text-[11px] font-medium text-muted">Total gasto</span>
+                <strong class="text-xl font-extrabold text-navy">R$ 10,6 mil</strong>
+              </div>
+            </div>
+          </div>
+
+          <ul class="space-y-3 text-[13px]">
+            <li class="flex items-center justify-between gap-3"><span class="flex items-center gap-2 text-muted"><i class="size-2.5 rounded-full bg-[#3157d5]"></i>Moradia</span><strong class="font-semibold text-ink">R$ 4.200,00</strong></li>
+            <li class="flex items-center justify-between gap-3"><span class="flex items-center gap-2 text-muted"><i class="size-2.5 rounded-full bg-[#7a5af8]"></i>Alimentação</span><strong class="font-semibold text-ink">R$ 1.840,00</strong></li>
+            <li class="flex items-center justify-between gap-3"><span class="flex items-center gap-2 text-muted"><i class="size-2.5 rounded-full bg-[#f59e0b]"></i>Transporte</span><strong class="font-semibold text-ink">R$ 1.280,00</strong></li>
+            <li class="flex items-center justify-between gap-3"><span class="flex items-center gap-2 text-muted"><i class="size-2.5 rounded-full bg-[#ef5da8]"></i>Lazer</span><strong class="font-semibold text-ink">R$ 890,00</strong></li>
+            <li class="flex items-center justify-between gap-3"><span class="flex items-center gap-2 text-muted"><i class="size-2.5 rounded-full bg-[#a4aec3]"></i>Outros</span><strong class="font-semibold text-ink">R$ 2.397,45</strong></li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Transações + orçamentos + metas -->
+      <section class="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
+
+        <article id="transacoes" class="card scroll-mt-24 rounded-2xl border border-line bg-white p-5 shadow-sm sm:p-6 lg:col-span-2">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-navy">Transações recentes</h2>
+              <p class="mt-0.5 text-[13px] text-muted">Suas últimas movimentações</p>
+            </div>
+            <a href="#transacoes" class="inline-flex shrink-0 items-center gap-1 text-[13px] font-bold text-brand hover:underline">Ver todas <svg class="icon size-[15px]"><use href="#i-chevron"/></svg></a>
+          </div>
+
+          <ul class="mt-4 divide-y divide-line">
+            <li class="flex items-center gap-3 py-3.5">
+              <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#f0eaff] text-xs font-extrabold text-[#7a5af8]" aria-hidden="true">NU</span>
+              <div class="min-w-0 flex-1">
+                <strong class="block truncate text-sm font-semibold text-ink">Salário mensal</strong>
+                <span class="text-xs text-muted">Receita · Hoje, 08:12</span>
+              </div>
+              <strong class="shrink-0 text-sm font-bold text-income">+ R$ 12.450,00</strong>
+            </li>
+            <li class="flex items-center gap-3 py-3.5">
+              <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-xs font-extrabold text-brand" aria-hidden="true">AP</span>
+              <div class="min-w-0 flex-1">
+                <strong class="block truncate text-sm font-semibold text-ink">Aluguel e condomínio</strong>
+                <span class="text-xs text-muted">Moradia · Hoje, 07:30</span>
+              </div>
+              <strong class="shrink-0 text-sm font-bold text-expense">− R$ 4.200,00</strong>
+            </li>
+            <li class="flex items-center gap-3 py-3.5">
+              <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#fff1e0] text-xs font-extrabold text-[#d9770b]" aria-hidden="true">ZA</span>
+              <div class="min-w-0 flex-1">
+                <strong class="block truncate text-sm font-semibold text-ink">Compras do mês</strong>
+                <span class="text-xs text-muted">Alimentação · Ontem, 19:42</span>
+              </div>
+              <strong class="shrink-0 text-sm font-bold text-expense">− R$ 1.840,00</strong>
+            </li>
+            <li class="flex items-center gap-3 py-3.5">
+              <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#e8ebf3] text-xs font-extrabold text-navy" aria-hidden="true">MB</span>
+              <div class="min-w-0 flex-1">
+                <strong class="block truncate text-sm font-semibold text-ink">Mobilidade e combustível</strong>
+                <span class="text-xs text-muted">Transporte · Ontem, 17:05</span>
+              </div>
+              <strong class="shrink-0 text-sm font-bold text-expense">− R$ 1.280,00</strong>
+            </li>
+            <li class="flex items-center gap-3 py-3.5">
+              <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-expense-soft text-xs font-extrabold text-expense" aria-hidden="true">LZ</span>
+              <div class="min-w-0 flex-1">
+                <strong class="block truncate text-sm font-semibold text-ink">Restaurantes e lazer</strong>
+                <span class="text-xs text-muted">Lazer · 12 jun, 09:10</span>
+              </div>
+              <strong class="shrink-0 text-sm font-bold text-expense">− R$ 890,00</strong>
+            </li>
+            <li class="flex items-center gap-3 py-3.5">
+              <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-income-soft text-xs font-extrabold text-income" aria-hidden="true">FC</span>
+              <div class="min-w-0 flex-1">
+                <strong class="block truncate text-sm font-semibold text-ink">Freelance — Casa Criativa</strong>
+                <span class="text-xs text-muted">Receita · 10 jun, 14:30</span>
+              </div>
+              <strong class="shrink-0 text-sm font-bold text-income">+ R$ 2.800,00</strong>
+            </li>
+          </ul>
+        </article>
+
+        <div class="flex flex-col gap-5">
+
+          <article id="orcamentos" class="card scroll-mt-24 rounded-2xl border border-line bg-white p-5 shadow-sm sm:p-6">
+            <h2 class="text-base font-bold text-navy">Orçamentos do mês</h2>
+            <p class="mt-0.5 text-[13px] text-muted">Gasto atual em relação ao teto</p>
+
+            <div class="mt-5 space-y-5">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-[13px]">
+                  <span class="font-semibold text-ink">Alimentação</span>
+                  <span class="rounded-full bg-expense-soft px-2 py-0.5 text-[11px] font-bold text-expense">Estourado · 102%</span>
+                </div>
+                <div class="mt-2 h-2 overflow-hidden rounded-full bg-line"><div class="progress-fill h-full w-full rounded-full bg-expense"></div></div>
+                <p class="mt-1.5 text-xs text-muted">R$ 1.840,00 de R$ 1.800,00</p>
+              </div>
+              <div>
+                <div class="flex items-center justify-between gap-2 text-[13px]">
+                  <span class="font-semibold text-ink">Lazer</span>
+                  <span class="rounded-full bg-warn-soft px-2 py-0.5 text-[11px] font-bold text-warn">Atenção · 89%</span>
+                </div>
+                <div class="mt-2 h-2 overflow-hidden rounded-full bg-line"><div class="progress-fill h-full w-[89%] rounded-full bg-[#f59e0b]"></div></div>
+                <p class="mt-1.5 text-xs text-muted">R$ 890,00 de R$ 1.000,00</p>
+              </div>
+              <div>
+                <div class="flex items-center justify-between gap-2 text-[13px]">
+                  <span class="font-semibold text-ink">Transporte</span>
+                  <span class="rounded-full bg-income-soft px-2 py-0.5 text-[11px] font-bold text-income">No limite · 71%</span>
+                </div>
+                <div class="mt-2 h-2 overflow-hidden rounded-full bg-line"><div class="progress-fill h-full w-[71%] rounded-full bg-income"></div></div>
+                <p class="mt-1.5 text-xs text-muted">R$ 1.280,00 de R$ 1.800,00</p>
+              </div>
+            </div>
+          </article>
+
+          <article id="metas" class="card scroll-mt-24 rounded-2xl border border-line bg-white p-5 shadow-sm sm:p-6">
+            <h2 class="text-base font-bold text-navy">Metas</h2>
+            <p class="mt-0.5 text-[13px] text-muted">Seu progresso até agora</p>
+
+            <div class="mt-5 space-y-5">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-[13px]">
+                  <span class="font-semibold text-ink">Reserva de emergência</span>
+                  <span class="font-bold text-brand">75%</span>
+                </div>
+                <div class="mt-2 h-2 overflow-hidden rounded-full bg-line"><div class="progress-fill h-full w-3/4 rounded-full bg-brand"></div></div>
+                <p class="mt-1.5 text-xs text-muted">R$ 4.500,00 de R$ 6.000,00 · até dez/2027</p>
+              </div>
+              <div>
+                <div class="flex items-center justify-between gap-2 text-[13px]">
+                  <span class="font-semibold text-ink">Viagem de férias</span>
+                  <span class="font-bold text-brand">42%</span>
+                </div>
+                <div class="mt-2 h-2 overflow-hidden rounded-full bg-line"><div class="progress-fill h-full w-[42%] rounded-full bg-[#7a5af8]"></div></div>
+                <p class="mt-1.5 text-xs text-muted">R$ 2.100,00 de R$ 5.000,00 · até jul/2027</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="mt-10 text-center text-xs text-muted">
+        © 2026 nexo · Plataforma de gestão financeira pessoal · Projeto acadêmico FIAP
+      </footer>
+    </main>
+  </div>
+
+  <!-- ================= NAVEGAÇÃO INFERIOR (mobile e tablet) ================= -->
+  <nav class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 items-end border-t border-line bg-white px-1 pb-2 pt-1.5 shadow-[0_-6px_20px_-12px_rgba(18,34,74,0.35)] lg:hidden" aria-label="Menu principal">
+    <a href="#visao-geral" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 text-[11px] font-semibold text-brand">
+      <svg class="icon size-[22px]"><use href="#i-home"/></svg>Início
+    </a>
+    <a href="#transacoes" class="flex flex-col items-center gap-0.5 py-1 text-[11px] font-medium text-muted">
+      <svg class="icon size-[22px]"><use href="#i-transactions"/></svg>Transações
+    </a>
+    <a href="#transacoes" class="-mt-6 flex flex-col items-center gap-0.5 text-[11px] font-semibold text-brand" aria-label="Nova transação">
+      <span class="grid size-14 place-items-center rounded-full bg-brand text-white shadow-[0_10px_20px_-8px_rgba(49,87,213,0.9)] ring-4 ring-white"><svg class="icon size-6"><use href="#i-plus"/></svg></span>
+    </a>
+    <a href="#orcamentos" class="flex flex-col items-center gap-0.5 py-1 text-[11px] font-medium text-muted">
+      <svg class="icon size-[22px]"><use href="#i-wallet"/></svg>Orçamentos
+    </a>
+    <a href="#metas" class="flex flex-col items-center gap-0.5 py-1 text-[11px] font-medium text-muted">
+      <svg class="icon size-[22px]"><use href="#i-target"/></svg>Metas
+    </a>
+  </nav>
+
+</body>
+</html>
