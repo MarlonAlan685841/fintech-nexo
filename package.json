@@ -1,0 +1,14 @@
+{
+  "name": "fintech-nexo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tela Visão geral da Fintech nexo (HTML, CSS e Tailwind CSS) — atividade FIAP",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./css/tailwind.css",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./css/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "tailwindcss": "^4.0.0"
+  }
+}
