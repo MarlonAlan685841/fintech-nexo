@@ -1,0 +1,132 @@
+/* =========================================================
+   nexo — estilos próprios (complementam o Tailwind CSS)
+   O layout e a responsividade ficam nas classes utilitárias
+   do Tailwind no index.html; aqui ficam os detalhes visuais
+   que não têm utilitário pronto.
+   ========================================================= */
+
+:root {
+  --nexo-navy: #12224a;
+  --nexo-brand: #3157d5;
+  --nexo-brand-light: #6f8cff;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Ícones do sprite SVG (traço herda a cor do texto) */
+.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* Marca "nexo": três barras */
+.brand-mark {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  width: 27px;
+  height: 27px;
+  transform: rotate(-3deg);
+}
+.brand-mark span {
+  display: block;
+  width: 6px;
+  border-radius: 4px;
+  background: var(--nexo-brand-light);
+}
+.brand-mark span:nth-child(1) { height: 13px; }
+.brand-mark span:nth-child(2) { height: 22px; }
+.brand-mark span:nth-child(3) { height: 17px; }
+
+/* Item ativo do menu lateral */
+.nav-active {
+  background: #294375;
+  box-shadow: inset 3px 0 #7890ff;
+}
+
+/* Gráfico de rosca (despesas por categoria): 39,6% + 17,3% + 12,1% + 8,4% + 22,6% */
+.donut {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #3157d5 0 39.6%,
+    #7a5af8 39.6% 56.9%,
+    #f59e0b 56.9% 69%,
+    #ef5da8 69% 77.4%,
+    #a4aec3 77.4% 100%
+  );
+}
+.donut::before {
+  content: "";
+  position: absolute;
+  inset: 26px;
+  border-radius: 50%;
+  background: #fff;
+}
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+/* Barras do fluxo de caixa crescem ao carregar a página */
+@keyframes grow-up {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+.bar {
+  transform-origin: bottom;
+  animation: grow-up 0.7s ease-out both;
+}
+
+/* Barras de progresso (orçamentos e metas) */
+@keyframes grow-right {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.progress-fill {
+  transform-origin: left;
+  animation: grow-right 0.8s ease-out both;
+}
+
+/* Cartões: leve elevação ao passar o mouse */
+.card {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card:hover {
+  box-shadow: 0 10px 28px -14px rgba(18, 34, 74, 0.28);
+}
+
+/* Foco visível para navegação por teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(49, 87, 213, 0.45);
+  outline-offset: 2px;
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .bar, .progress-fill, .card { animation: none; transition: none; }
+}
+
+/* Telas muito estreitas: rosca menor */
+@media (max-width: 380px) {
+  .donut { width: 148px; height: 148px; }
+  .donut::before { inset: 22px; }
+}
